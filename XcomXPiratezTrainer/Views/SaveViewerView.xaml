@@ -1,0 +1,44 @@
+<UserControl x:Class="XcomXPiratezTrainer.Views.SaveViewerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:XcomXPiratezTrainer.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SaveViewerViewModel}">
+    <DockPanel Margin="8">
+        <GroupBox Header="Campaign Summary" DockPanel.Dock="Top" Margin="0,0,0,8">
+            <UniformGrid Columns="2" Margin="8">
+                <TextBlock Text="Save Name:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SaveName}"/>
+                <TextBlock Text="Version:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SaveVersion}"/>
+                <TextBlock Text="Difficulty:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Difficulty}"/>
+                <TextBlock Text="Funds:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding FormattedFunds}"/>
+                <TextBlock Text="Date:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding GameDate}"/>
+                <TextBlock Text="Bases:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding BaseCount}"/>
+                <TextBlock Text="Total Soldiers:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding SoldierCount}"/>
+            </UniformGrid>
+        </GroupBox>
+
+        <GroupBox Header="Bases">
+            <ListView ItemsSource="{Binding Bases}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                        <GridViewColumn Header="Facilities" DisplayMemberBinding="{Binding Facilities.Count}" Width="80"/>
+                        <GridViewColumn Header="Soldiers" DisplayMemberBinding="{Binding Soldiers.Count}" Width="80"/>
+                        <GridViewColumn Header="Items" DisplayMemberBinding="{Binding Items.Count}" Width="80"/>
+                        <GridViewColumn Header="Scientists" DisplayMemberBinding="{Binding Scientists}" Width="80"/>
+                        <GridViewColumn Header="Engineers" DisplayMemberBinding="{Binding Engineers}" Width="80"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+    </DockPanel>
+</UserControl>
